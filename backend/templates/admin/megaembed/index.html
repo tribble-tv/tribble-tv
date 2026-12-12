@@ -14,7 +14,7 @@
     <h5><i data-feather="plus-square" style="width:15px;height:15px;vertical-align:middle;margin-right:6px;"></i>Novo embed MegaEmbed</h5>
   </div>
   <div class="card-body">
-    <form method="post">
+    <form method="post">{{ csrf_input() }}
       <div class="form-group">
         <label>Titulo no catalogo</label>
         <input name="title" value="{{ form.title }}" placeholder="Ex: Obsessao" required>

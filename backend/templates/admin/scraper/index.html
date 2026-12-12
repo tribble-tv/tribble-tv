@@ -71,7 +71,7 @@
 
   <div class="scraper-card">
     <h3><i data-feather="download" style="width:16px;height:16px;"></i> Importar selecionados</h3>
-    <form id="import-form" method="post" action="{{ url_for('admin.scraper_import') }}">
+    <form id="import-form" method="post" action="{{ url_for('admin.scraper_import') }}">{{ csrf_input() }}
       <input type="hidden" name="results_json" id="import-json">
       <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
         <div class="form-check">

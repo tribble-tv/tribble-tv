@@ -21,7 +21,7 @@
       <td>{% if location.is_active %}<span class="badge badge-success">ativa</span>{% else %}<span class="badge badge-danger">inativa</span>{% endif %}</td>
       <td class="actions">
         <a class="btn btn-secondary btn-sm" href="{{ url_for('admin.video_locations_edit', id=location.id) }}"><i data-feather="edit-2"></i></a>
-        <form method="post" action="{{ url_for('admin.video_locations_delete', id=location.id) }}" style="display:inline" onsubmit="return confirm('Excluir localização?')">
+        <form method="post" action="{{ url_for('admin.video_locations_delete', id=location.id) }}" style="display:inline" onsubmit="return confirm('Excluir localização?')">{{ csrf_input() }}
           <button class="btn btn-danger btn-sm" type="submit"><i data-feather="trash-2"></i></button>
         </form>
       </td>

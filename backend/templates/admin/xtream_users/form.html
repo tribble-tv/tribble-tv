@@ -10,7 +10,7 @@
 
   <div class="card">
     <div class="card-body">
-      <form method="post" class="row g-3">
+      <form method="post" class="row g-3">{{ csrf_input() }}
         <div class="col-md-6">
           <label for="username" class="form-label">Usuario *</label>
           <input type="text" class="form-control" id="username" name="username"
