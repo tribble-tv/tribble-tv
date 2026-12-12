@@ -50,6 +50,11 @@ def current_admin():
     return session.get(SESSION_USER_KEY)
 
 
+def _clear_admin_session():
+    session.pop(SESSION_USER_KEY, None)
+    session.pop(CSRF_SESSION_KEY, None)
+
+
 def csrf_token():
     token = session.get(CSRF_SESSION_KEY)
     if not token:
@@ -156,7 +161,7 @@ def login():
             password = request.form.get("password", "")
             if verify_credentials(username, password):
                 _clear_failures(key)
-                session.clear()
+                _clear_admin_session()
                 session.permanent = True
                 session[SESSION_USER_KEY] = username
                 csrf_token()
@@ -171,7 +176,7 @@ def login():
 
 @admin_auth_bp.route("/logout", methods=["POST"])
 def logout():
-    session.clear()
+    _clear_admin_session()
     flash("Sessão encerrada.", "success")
     return redirect(url_for("admin_auth.login"))
 

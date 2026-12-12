@@ -138,6 +138,18 @@ class AdminAuthTest(unittest.TestCase):
         self.assertEqual(302, self.client.post("/admin/logout", data={"csrf_token": token}).status_code)
         self.assertEqual(302, self.client.get("/admin/media-servers").status_code)
 
+    def test_login_and_logout_preserve_other_session_data(self):
+        with self.client.session_transaction() as sess:
+            sess["client_user_id"] = 42
+        self._login()
+        with self.client.session_transaction() as sess:
+            self.assertEqual(42, sess["client_user_id"])
+            token = sess["admin_csrf_token"]
+        self.client.post("/admin/logout", data={"csrf_token": token})
+        with self.client.session_transaction() as sess:
+            self.assertEqual(42, sess["client_user_id"])
+            self.assertNotIn("admin_user", sess)
+
     def test_pages_render_csrf_token_in_forms(self):
         self._login()
         html = self.client.get("/admin/media-servers/create").get_data(as_text=True)
