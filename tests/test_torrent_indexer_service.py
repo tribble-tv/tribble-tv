@@ -80,6 +80,8 @@ class TorrentIndexerRoutesTest(_SourcesFileCase):
         self.app = create_app(mode="admin")
         self.app.config.update(TESTING=True)
         self.client = self.app.test_client()
+        with self.client.session_transaction() as sess:
+            sess["admin_user"] = "admin"
 
     def test_search_requires_query(self):
         self.assertEqual(self.client.get("/admin/torrent-indexer/search").status_code, 400)

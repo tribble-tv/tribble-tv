@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | Painel Admin</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; font-size: .875rem; background: #1a1f2e; color: #495057; min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; }
+    .login-card { width: min(100%, 380px); background: #fff; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.25); padding: 2rem; }
+    .brand { display: flex; align-items: center; gap: .65rem; margin-bottom: 1.5rem; }
+    .brand-icon { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+    .brand h1 { font-size: 1.15rem; font-weight: 700; color: #1e293b; }
+    .brand p { font-size: .78rem; color: #94a3b8; }
+    .form-group { margin-bottom: 1rem; }
+    label { display: block; font-size: .8rem; font-weight: 600; color: #374151; margin-bottom: .35rem; }
+    input[type=text], input[type=password] { width: 100%; padding: .55rem .75rem; border: 1px solid #d1d5db; border-radius: 7px; font: inherit; color: #1e293b; }
+    input:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,.1); }
+    .btn { width: 100%; padding: .6rem .9rem; border-radius: 7px; border: 0; background: #6366f1; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+    .btn:hover { background: #4f46e5; }
+    .btn:disabled { background: #a5b4fc; cursor: not-allowed; }
+    .alert { padding: .65rem .85rem; border-radius: 8px; margin-bottom: 1rem; font-size: .82rem; border: 1px solid; }
+    .alert-success { background: #d1fae5; color: #065f46; border-color: #a7f3d0; }
+    .alert-error { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+    .alert-info { background: #dbeafe; color: #1e40af; border-color: #bfdbfe; }
+  </style>
+</head>
+<body>
+  <main class="login-card">
+    <div class="brand">
+      <div class="brand-icon"></div>
+      <div>
+        <h1>Painel Admin</h1>
+        <p>Entre para gerenciar o Tribble TV</p>
+      </div>
+    </div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% if not configured %}
+      <div class="alert alert-info">Defina <code>ADMIN_PASSWORD</code> ou <code>ADMIN_PASSWORD_HASH</code> no ambiente do painel para habilitar o login.</div>
+    {% endif %}
+    <form method="post" action="{{ url_for('admin_auth.login') }}">{{ csrf_input() }}
+      <input type="hidden" name="next" value="{{ next_url }}">
+      <div class="form-group">
+        <label for="username">Usuário</label>
+        <input type="text" id="username" name="username" autocomplete="username" required autofocus>
+      </div>
+      <div class="form-group">
+        <label for="password">Senha</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn" type="submit" {% if not configured %}disabled{% endif %}>Entrar</button>
+    </form>
+  </main>
+</body>
+</html>

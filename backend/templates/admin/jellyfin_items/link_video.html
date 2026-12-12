@@ -2,7 +2,7 @@
 {% block content %}
 <h1>Vincular {{ item.name }}</h1>
 <p class="muted">Servidor: {{ item.jellyfin_server.name }} · Item Jellyfin: {{ item.jellyfin_item_id }}</p>
-<form method="post">
+<form method="post">{{ csrf_input() }}
   <label>Vídeo
     <select name="video_id">
       <option value="">— Criar novo vídeo automaticamente —</option>

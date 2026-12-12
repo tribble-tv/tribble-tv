@@ -81,7 +81,7 @@
   </div>
 </div>
 
-<form method="post" action="{{ url_for('admin.load_balancer_settings') }}">
+<form method="post" action="{{ url_for('admin.load_balancer_settings') }}">{{ csrf_input() }}
   <div class="card">
     <div class="card-header">
       <h5><i data-feather="film" style="width:14px;height:14px;vertical-align:middle;margin-right:6px;"></i>Estratégia para VOD / HLS</h5>

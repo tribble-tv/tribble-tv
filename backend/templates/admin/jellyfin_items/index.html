@@ -48,7 +48,7 @@
         {% else %}<span class="badge badge-muted">inativo</span>{% endif %}
       </td>
       <td>
-        <form method="post" action="{{ url_for('admin.jellyfin_items_toggle', id=item.id) }}" style="display:inline">
+        <form method="post" action="{{ url_for('admin.jellyfin_items_toggle', id=item.id) }}" style="display:inline">{{ csrf_input() }}
           {% if item.is_active %}
             <button class="btn btn-danger btn-sm" type="submit"><i data-feather="eye-off"></i> Desativar</button>
           {% else %}
