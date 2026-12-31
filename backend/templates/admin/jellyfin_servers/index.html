@@ -26,13 +26,13 @@
       <td><span class="muted">{{ server.last_health_check.strftime('%d/%m %H:%M') if server.last_health_check else '—' }}</span></td>
       <td class="actions">
         <a class="btn btn-secondary btn-sm" href="{{ url_for('admin.jellyfin_servers_edit', id=server.id) }}"><i data-feather="edit-2"></i></a>
-        <form method="post" action="{{ url_for('admin.jellyfin_servers_health', id=server.id) }}" style="display:inline">
+        <form method="post" action="{{ url_for('admin.jellyfin_servers_health', id=server.id) }}" style="display:inline">{{ csrf_input() }}
           <button class="btn btn-secondary btn-sm" type="submit" title="Health check"><i data-feather="activity"></i></button>
         </form>
-        <form method="post" action="{{ url_for('admin.jellyfin_servers_sync_libraries', id=server.id) }}" style="display:inline">
+        <form method="post" action="{{ url_for('admin.jellyfin_servers_sync_libraries', id=server.id) }}" style="display:inline">{{ csrf_input() }}
           <button class="btn btn-secondary btn-sm" type="submit" title="Sync bibliotecas"><i data-feather="book"></i></button>
         </form>
-        <form method="post" action="{{ url_for('admin.jellyfin_servers_sync_items', id=server.id) }}" style="display:inline">
+        <form method="post" action="{{ url_for('admin.jellyfin_servers_sync_items', id=server.id) }}" style="display:inline">{{ csrf_input() }}
           <button class="btn btn-primary btn-sm" type="submit" title="Sync itens"><i data-feather="refresh-cw"></i> Sync</button>
         </form>
       </td>

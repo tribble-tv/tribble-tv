@@ -10,7 +10,7 @@
 <div class="card" style="max-width:580px;">
   <div class="card-header"><h5><i data-feather="map-pin" style="width:15px;height:15px;vertical-align:middle;margin-right:6px;"></i>{{ video.title }}</h5></div>
   <div class="card-body">
-    <form method="post">
+    <form method="post">{{ csrf_input() }}
       <input type="hidden" name="video_id" value="{{ video.id }}">
       <div class="form-group">
         <label>Servidor de mídia</label>

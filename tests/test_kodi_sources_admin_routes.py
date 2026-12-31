@@ -21,8 +21,9 @@ class KodiSourcesAdminRoutesTest(unittest.TestCase):
         os.environ.setdefault("JWT_SECRET", "test-jwt-secret")
         os.environ["KODI_RESOLVER_URL"] = "http://resolver.test"
         self.app = create_app(mode="admin")
-        self.app.config.update(TESTING=True)
+        self.app.config.update(TESTING=True, ADMIN_USERNAME="admin", ADMIN_PASSWORD="test-admin-password")
         self.client = self.app.test_client()
+        self.csrf_token = self._login()
         self.original_resolve = kodi_addon_service.resolve_source
         kodi_addon_service.resolve_source = self.fake_resolve
 
@@ -38,6 +39,21 @@ class KodiSourcesAdminRoutesTest(unittest.TestCase):
         if os.path.exists(self.db_path):
             os.unlink(self.db_path)
 
+    def _login(self):
+        self.client.get("/admin/login")
+        with self.client.session_transaction() as sess:
+            token = sess["admin_csrf_token"]
+        response = self.client.post(
+            "/admin/login",
+            data={"username": "admin", "password": "test-admin-password", "csrf_token": token},
+        )
+        self.assertEqual(302, response.status_code)
+        with self.client.session_transaction() as sess:
+            return sess["admin_csrf_token"]
+
+    def _post(self, url, data=None, **kwargs):
+        return self.client.post(url, data={**(data or {}), "csrf_token": self.csrf_token}, **kwargs)
+
     def fake_resolve(self, *args, **kwargs):
         return {
             "status": "success",
@@ -51,7 +67,7 @@ class KodiSourcesAdminRoutesTest(unittest.TestCase):
         }
 
     def test_create_addon_source_saves_and_syncs(self):
-        response = self.client.post(
+        response = self._post(
             "/admin/kodi-sources/create",
             data={
                 "name": "Fonte Addon",
@@ -90,17 +106,17 @@ class KodiSourcesAdminRoutesTest(unittest.TestCase):
             db.session.commit()
             source_id = source.id
 
-        self.assertEqual(302, self.client.post(f"/admin/kodi-sources/{source_id}/sync").status_code)
+        self.assertEqual(302, self._post(f"/admin/kodi-sources/{source_id}/sync").status_code)
         with self.app.app_context():
-            self.assertEqual("success", KodiSource.query.get(source_id).last_status)
+            self.assertEqual("success", db.session.get(KodiSource, source_id).last_status)
 
-        self.assertEqual(302, self.client.post(f"/admin/kodi-sources/{source_id}/toggle").status_code)
+        self.assertEqual(302, self._post(f"/admin/kodi-sources/{source_id}/toggle").status_code)
         with self.app.app_context():
-            self.assertFalse(KodiSource.query.get(source_id).is_active)
+            self.assertFalse(db.session.get(KodiSource, source_id).is_active)
 
         self.assertEqual(
             302,
-            self.client.post(
+            self._post(
                 f"/admin/kodi-sources/{source_id}/edit",
                 data={
                     "name": "Fonte Editada",
@@ -113,12 +129,12 @@ class KodiSourcesAdminRoutesTest(unittest.TestCase):
             ).status_code,
         )
         with self.app.app_context():
-            source = KodiSource.query.get(source_id)
+            source = db.session.get(KodiSource, source_id)
             self.assertEqual("Fonte Editada", source.name)
             self.assertEqual("plugin.video.demo2", source.addon_id)
             self.assertTrue(source.is_active)
 
-        self.assertEqual(302, self.client.post(f"/admin/kodi-sources/{source_id}/delete").status_code)
+        self.assertEqual(302, self._post(f"/admin/kodi-sources/{source_id}/delete").status_code)
         with self.app.app_context():
             self.assertEqual(0, KodiSource.query.count())
 

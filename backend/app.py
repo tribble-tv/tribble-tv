@@ -1,9 +1,11 @@
 import os
+from datetime import timedelta
 
 from flask import Flask
 from sqlalchemy import inspect, text
 from sqlalchemy.exc import OperationalError
 
+from backend.admin_auth import init_admin_auth
 from backend.database import DEFAULT_DATABASE_URL
 from backend.extensions import db
 from backend.routes.admin import admin_bp
@@ -293,6 +295,8 @@ def _register_client_routes(app):
 
 
 def create_app(mode="full"):
+    if mode not in {"admin", "client", "full"}:
+        raise ValueError("mode must be 'admin', 'client', or 'full'")
     app = Flask(__name__)
     app.config.update(
         SECRET_KEY=os.getenv("SECRET_KEY", "dev-secret"),
@@ -306,12 +310,18 @@ def create_app(mode="full"):
         ENGINE_INTERNAL_URL=os.getenv("ENGINE_INTERNAL_URL", "http://go-engine:8080").rstrip("/"),
         STREAM_PUBLIC_URL=(os.getenv("ENGINE_PUBLIC_URL") or os.getenv("STREAM_PUBLIC_URL", "http://localhost:8080")).rstrip("/"),
         KODI_RESOLVER_URL=os.getenv("KODI_RESOLVER_URL", "http://kodi-resolver:8090").rstrip("/"),
+        ADMIN_USERNAME=os.getenv("ADMIN_USERNAME", "admin"),
+        ADMIN_PASSWORD=os.getenv("ADMIN_PASSWORD", ""),
+        ADMIN_PASSWORD_HASH=os.getenv("ADMIN_PASSWORD_HASH", ""),
+        PERMANENT_SESSION_LIFETIME=timedelta(hours=int(os.getenv("ADMIN_SESSION_HOURS", "12"))),
+        SESSION_COOKIE_HTTPONLY=True,
+        SESSION_COOKIE_SAMESITE="Lax",
+        SESSION_COOKIE_SECURE=os.getenv("SESSION_COOKIE_SECURE", "false").lower() == "true",
     )
     _init_app_state(app)
 
-    if mode not in {"admin", "client", "full"}:
-        raise ValueError("mode must be 'admin', 'client', or 'full'")
     if mode in {"admin", "full"}:
+        init_admin_auth(app, mode)
         _register_admin_routes(app)
     if mode in {"client", "full"}:
         _register_client_routes(app)

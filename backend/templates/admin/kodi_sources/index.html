@@ -14,7 +14,7 @@
     <h5><i data-feather="plus-circle" style="width:15px;height:15px;vertical-align:middle;margin-right:6px;"></i>Nova fonte Kodi</h5>
   </div>
   <div class="card-body">
-    <form method="post" action="{{ url_for('admin.kodi_sources_create') }}">
+    <form method="post" action="{{ url_for('admin.kodi_sources_create') }}">{{ csrf_input() }}
       <div style="display:grid;grid-template-columns:minmax(150px,1fr) minmax(150px,.8fr) minmax(260px,2fr) minmax(140px,1fr);gap:1rem;align-items:end;">
         <div class="form-group" style="margin:0;">
           <label>Nome</label>
@@ -113,7 +113,7 @@
           {% endif %}
         </td>
         <td class="actions">
-          <form method="post" action="{{ url_for('admin.kodi_sources_sync', id=source.id) }}" style="display:inline;">
+          <form method="post" action="{{ url_for('admin.kodi_sources_sync', id=source.id) }}" style="display:inline;">{{ csrf_input() }}
             <label class="form-check" style="display:inline-flex;margin-right:.4rem;">
               <input type="checkbox" name="overwrite">
               <span class="muted">overwrite</span>
@@ -130,12 +130,12 @@
           <a class="btn btn-secondary btn-sm" href="{{ url_for('admin.kodi_sources_edit', id=source.id) }}">
             <i data-feather="edit-2"></i> Editar
           </a>
-          <form method="post" action="{{ url_for('admin.kodi_sources_toggle', id=source.id) }}" style="display:inline;">
+          <form method="post" action="{{ url_for('admin.kodi_sources_toggle', id=source.id) }}" style="display:inline;">{{ csrf_input() }}
             <button class="btn btn-sm {{ 'btn-danger' if source.is_active else 'btn-success' }}" type="submit">
               <i data-feather="{{ 'pause' if source.is_active else 'play' }}"></i>
             </button>
           </form>
-          <form method="post" action="{{ url_for('admin.kodi_sources_delete', id=source.id) }}" style="display:inline;" onsubmit="return confirm('Remover fonte {{ source.name }}?')">
+          <form method="post" action="{{ url_for('admin.kodi_sources_delete', id=source.id) }}" style="display:inline;" onsubmit="return confirm('Remover fonte {{ source.name }}?')">{{ csrf_input() }}
             <button class="btn btn-danger btn-sm" type="submit"><i data-feather="trash-2"></i></button>
           </form>
         </td>

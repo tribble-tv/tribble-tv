@@ -52,6 +52,11 @@ services:
     command: flask --app backend.admin_app:app run --host=0.0.0.0 --port=5001
     environment:
       SECRET_KEY: ${SECRET_KEY:-dev-secret}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:-}
+      ADMIN_SESSION_HOURS: ${ADMIN_SESSION_HOURS:-12}
+      SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-false}
       JWT_SECRET: ${JWT_SECRET:-dev-jwt-secret}
       DATABASE_URL: ${DATABASE_URL:-sqlite:////data/porgs_tv.db}
       SERVER_SELECTION_STRATEGY: ${SERVER_SELECTION_STRATEGY:-priority_fallback}

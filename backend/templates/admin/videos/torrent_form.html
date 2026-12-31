@@ -14,7 +14,7 @@
     </h5>
   </div>
   <div class="card-body">
-    <form method="post">
+    <form method="post">{{ csrf_input() }}
       <div class="form-group">
         <label>Título do vídeo</label>
         <input name="title" value="{{ video.title if video else (prefill.title if prefill else '') }}" placeholder="Ex: Big Buck Bunny (2008)" required>

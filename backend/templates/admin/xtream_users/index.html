@@ -39,12 +39,12 @@
               <td>
                 <div class="btn-group btn-group-sm">
                   <a href="{{ url_for('admin_xtream.xtream_users_edit', id=user.id) }}" class="btn btn-outline-primary">Editar</a>
-                  <form method="post" action="{{ url_for('admin_xtream.xtream_users_toggle', id=user.id) }}" class="d-inline">
+                  <form method="post" action="{{ url_for('admin_xtream.xtream_users_toggle', id=user.id) }}" class="d-inline">{{ csrf_input() }}
                     <button type="submit" class="btn btn-outline-warning">
                       {% if user.is_active %}Desativar{% else %}Ativar{% endif %}
                     </button>
                   </form>
-                  <form method="post" action="{{ url_for('admin_xtream.xtream_users_delete', id=user.id) }}" class="d-inline" onsubmit="return confirm('Remover conta {{ user.username }}?');">
+                  <form method="post" action="{{ url_for('admin_xtream.xtream_users_delete', id=user.id) }}" class="d-inline" onsubmit="return confirm('Remover conta {{ user.username }}?');">{{ csrf_input() }}
                     <button type="submit" class="btn btn-outline-danger">Remover</button>
                   </form>
                 </div>

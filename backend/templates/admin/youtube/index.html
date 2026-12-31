@@ -63,12 +63,12 @@
             <button class="btn btn-secondary btn-sm" onclick="openEditModal({{ ch.id }}, '{{ ch.name }}', '{{ ch.handle }}')">
               <i data-feather="edit-2"></i>
             </button>
-            <form method="post" action="{{ url_for('admin_youtube.channels_toggle', id=ch.id) }}" style="display:inline;">
+            <form method="post" action="{{ url_for('admin_youtube.channels_toggle', id=ch.id) }}" style="display:inline;">{{ csrf_input() }}
               <button class="btn btn-sm {{ 'btn-danger' if ch.is_active else 'btn-success' }}" type="submit">
                 <i data-feather="{{ 'pause' if ch.is_active else 'play' }}"></i>
               </button>
             </form>
-            <form method="post" action="{{ url_for('admin_youtube.channels_delete', id=ch.id) }}" style="display:inline;" onsubmit="return confirm('Remover canal {{ ch.name }}?')">
+            <form method="post" action="{{ url_for('admin_youtube.channels_delete', id=ch.id) }}" style="display:inline;" onsubmit="return confirm('Remover canal {{ ch.name }}?')">{{ csrf_input() }}
               <button class="btn btn-danger btn-sm" type="submit"><i data-feather="trash-2"></i></button>
             </form>
             {% if ch.is_active %}
@@ -87,7 +87,7 @@
   </div>
 
   <h3><i data-feather="plus-circle" style="width:16px;height:16px;"></i> Adicionar Canal</h3>
-  <form method="post" action="{{ url_for('admin_youtube.channels_create') }}" class="channel-form-inline">
+  <form method="post" action="{{ url_for('admin_youtube.channels_create') }}" class="channel-form-inline">{{ csrf_input() }}
     <div class="form-group">
       <label>Nome do canal</label>
       <input type="text" name="name" placeholder="Ex: Netmovies" required>
@@ -135,7 +135,7 @@
 
   <div class="yt-card">
     <h3><i data-feather="download" style="width:16px;height:16px;"></i> Importar selecionados</h3>
-    <form id="import-form" method="post" action="{{ url_for('admin_youtube.import_videos') }}">
+    <form id="import-form" method="post" action="{{ url_for('admin_youtube.import_videos') }}">{{ csrf_input() }}
       <input type="hidden" name="results_json" id="import-json">
       <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
         <div class="form-check">
@@ -183,7 +183,7 @@
 <div class="modal-overlay" id="edit-modal">
   <div class="modal-box">
     <h3><i data-feather="edit-2" style="width:16px;height:16px;vertical-align:middle;margin-right:6px;"></i>Editar Canal</h3>
-    <form id="edit-form" method="post">
+    <form id="edit-form" method="post">{{ csrf_input() }}
       <div class="form-group">
         <label>Nome</label>
         <input type="text" name="name" id="edit-name" required>

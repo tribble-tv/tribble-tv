@@ -195,7 +195,12 @@ MEDIA_SEED_API_KEYS=dev-engine-key
 
 | Variavel | Padrao | Descricao |
 |---|---|---|
-| `SECRET_KEY` | `dev-secret` | Chave Flask para sessoes |
+| `SECRET_KEY` | `dev-secret` | Chave Flask para sessoes. No painel admin, se ausente ou `dev-secret`, uma chave aleatoria temporaria e usada (sessoes caem a cada reinicio) |
+| `ADMIN_USERNAME` | `admin` | Usuario do login do painel admin |
+| `ADMIN_PASSWORD` | _(vazio)_ | Senha do painel admin. Sem ela (ou `ADMIN_PASSWORD_HASH`) o login fica desativado |
+| `ADMIN_PASSWORD_HASH` | _(vazio)_ | Hash Werkzeug da senha (tem prioridade sobre `ADMIN_PASSWORD`) |
+| `ADMIN_SESSION_HOURS` | `12` | Duracao da sessao do painel admin |
+| `SESSION_COOKIE_SECURE` | `false` | Envia o cookie de sessao apenas via HTTPS |
 | `JWT_SECRET` | `dev-jwt-secret` | Segredo compartilhado com a engine |
 | `DATABASE_URL` | `sqlite:////data/porgs_tv.db` | URL do banco SQLAlchemy |
 | `SERVER_SELECTION_STRATEGY` | `priority_fallback` | Estrategia de selecao de servidor |
@@ -673,9 +678,24 @@ JWT_SECRET=<valor-gerado-acima>
 ENGINE_API_KEY=<valor-gerado-acima>
 ```
 
+### Login do painel admin
+
+Todas as rotas `/admin/*` exigem login em `/admin/login` e todos os `POST` exigem token CSRF
+(campo `csrf_token` nos formularios ou header `X-CSRFToken` em `fetch`). Configure no `.env`:
+
+```env
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=<senha-forte>
+# ou, preferencialmente:
+# ADMIN_PASSWORD_HASH=<saida de: python -c "from werkzeug.security import generate_password_hash; print(generate_password_hash('sua-senha'))">
+```
+
+Apos 5 tentativas erradas em 15 minutos o login fica bloqueado temporariamente para o IP.
+
 ### Checklist de Segurança Pós-Instalação
 
 - [ ] Alterar todos os secrets padrão (SECRET_KEY, JWT_SECRET, ENGINE_API_KEY)
+- [ ] Definir `ADMIN_PASSWORD` ou `ADMIN_PASSWORD_HASH` para o painel admin
 - [ ] Remover ou proteger o ngrok em produção (usar domínio próprio com HTTPS)
 - [ ] Configurar firewall para restringir acesso ao painel admin
 - [ ] Usar senhas fortes para usuários Xtream e Jellyfin

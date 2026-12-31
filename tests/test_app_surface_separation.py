@@ -57,8 +57,13 @@ class AppSurfaceSeparationTest(unittest.TestCase):
         self.assertEqual(client.get("/admin/media-servers").status_code, 404)
 
     def test_admin_app_exposes_admin_surface_only(self):
-        client = self._make_app("admin").test_client()
+        app = self._make_app("admin")
+        app.config.update(ADMIN_PASSWORD="test-admin-password")
+        client = app.test_client()
 
+        self.assertEqual(client.get("/admin/login").status_code, 200)
+        with client.session_transaction() as sess:
+            sess["admin_user"] = "admin"
         self.assertEqual(client.get("/admin/").status_code, 302)
         self.assertEqual(client.get("/admin/media-servers").status_code, 200)
         self.assertEqual(client.get("/client/").status_code, 404)

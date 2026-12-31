@@ -70,14 +70,14 @@
         <a class="btn btn-secondary btn-sm" href="{{ url_for('admin.videos_embed_edit', id=video.id) }}">
           <i data-feather="edit-2"></i> Editar
         </a>
-        <form method="post" action="{{ url_for('admin.videos_embed_delete', id=video.id) }}" style="display:inline;" onsubmit="return confirm('Remover este embed?')">
+        <form method="post" action="{{ url_for('admin.videos_embed_delete', id=video.id) }}" style="display:inline;" onsubmit="return confirm('Remover este embed?')">{{ csrf_input() }}
           <button class="btn btn-danger btn-sm" type="submit"><i data-feather="trash-2"></i> Remover</button>
         </form>
         {% elif video.source_type == 'torrent' %}
         <a class="btn btn-secondary btn-sm" href="{{ url_for('admin.videos_torrent_edit', id=video.id) }}">
           <i data-feather="edit-2"></i> Editar
         </a>
-        <form method="post" action="{{ url_for('admin.videos_torrent_delete', id=video.id) }}" style="display:inline;" onsubmit="return confirm('Remover este torrent?')">
+        <form method="post" action="{{ url_for('admin.videos_torrent_delete', id=video.id) }}" style="display:inline;" onsubmit="return confirm('Remover este torrent?')">{{ csrf_input() }}
           <button class="btn btn-danger btn-sm" type="submit"><i data-feather="trash-2"></i> Remover</button>
         </form>
         {% endif %}

@@ -30,10 +30,10 @@
       </td>
       <td class="actions">
         <a class="btn btn-secondary btn-sm" href="{{ url_for('admin.media_servers_edit', id=server.id) }}"><i data-feather="edit-2"></i> Editar</a>
-        <form method="post" action="{{ url_for('admin.media_servers_health', id=server.id) }}" style="display:inline">
+        <form method="post" action="{{ url_for('admin.media_servers_health', id=server.id) }}" style="display:inline">{{ csrf_input() }}
           <button class="btn btn-secondary btn-sm" type="submit"><i data-feather="activity"></i> Health</button>
         </form>
-        <form method="post" action="{{ url_for('admin.media_servers_delete', id=server.id) }}" style="display:inline" onsubmit="return confirm('Tem certeza que deseja excluir este servidor?');">
+        <form method="post" action="{{ url_for('admin.media_servers_delete', id=server.id) }}" style="display:inline" onsubmit="return confirm('Tem certeza que deseja excluir este servidor?');">{{ csrf_input() }}
           <button class="btn btn-danger btn-sm" type="submit"><i data-feather="trash-2"></i> Excluir</button>
         </form>
       </td>
